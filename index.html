@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6efe4" />
+  <title>Bodas de Oro · Manuel & Bertha</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ivory:#f7f1e7;
+      --ivory-2:#efe5d6;
+      --paper:#fbf7ef;
+      --gold:#b88b42;
+      --gold-dark:#8d652c;
+      --ink:#5d4b36;
+      --shadow:0 24px 70px rgba(85,62,34,.22);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      color:var(--ink);
+      font-family:"Cormorant Garamond", serif;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,.7), transparent 35%),
+        linear-gradient(180deg, #eadfce 0%, #f5eee4 45%, #e9ddcb 100%);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.22;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(130,103,69,.04) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(130,103,69,.025) 0 1px, transparent 1px 6px);
+      mix-blend-mode:multiply;
+      z-index:50;
+    }
+
+    /* ===== PORTADA / SOBRE ===== */
+    .gate{
+      position:fixed;
+      inset:0;
+      z-index:100;
+      display:grid;
+      place-items:center;
+      padding:18px 18px 28px;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255,255,255,.48), transparent 38%),
+        repeating-linear-gradient(11deg, rgba(124,94,56,.018) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(101deg, rgba(255,255,255,.05) 0 1px, transparent 1px 7px),
+        linear-gradient(180deg,#f8f2e8 0%,#f1e8da 100%);
+      transition:opacity .9s ease, visibility .9s ease;
+      overflow:hidden;
+    }
+
+    .gate.hide{
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+    }
+
+    .gate::before,
+    .gate::after{
+      content:"";
+      position:absolute;
+      width:230px;
+      height:320px;
+      opacity:.32;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 22% 16%, #fff 0 4px, transparent 5px),
+        radial-gradient(circle at 37% 28%, #fff 0 3px, transparent 4px),
+        radial-gradient(circle at 53% 19%, #fff 0 4px, transparent 5px),
+        radial-gradient(circle at 68% 34%, #fff 0 3px, transparent 4px),
+        radial-gradient(circle at 42% 48%, #fff 0 4px, transparent 5px),
+        radial-gradient(circle at 74% 57%, #fff 0 3px, transparent 4px),
+        linear-gradient(72deg, transparent 47%, rgba(177,139,82,.28) 48% 49%, transparent 50%),
+        linear-gradient(108deg, transparent 47%, rgba(177,139,82,.24) 48% 49%, transparent 50%);
+      filter:blur(.1px);
+    }
+
+    .gate::before{
+      right:-76px;
+      top:-70px;
+      transform:rotate(-10deg);
+    }
+
+    .gate::after{
+      left:-80px;
+      bottom:-130px;
+      transform:rotate(170deg);
+    }
+
+    .intro{
+      width:min(92vw,560px);
+      text-align:center;
+      position:relative;
+      z-index:2;
+    }
+
+    .hero-monogram{
+      font-family:"Great Vibes", cursive;
+      font-size:clamp(6.2rem,23vw,10rem);
+      line-height:.78;
+      color:var(--gold);
+      margin:0 0 18px;
+      text-shadow:
+        0 1px 0 rgba(255,255,255,.9),
+        0 5px 12px rgba(145,102,42,.12);
+      letter-spacing:-.04em;
+    }
+
+    .hero-ornament{
+      width:min(240px,60vw);
+      height:18px;
+      margin:0 auto 8px;
+      position:relative;
+    }
+
+    .hero-ornament::before,
+    .hero-ornament::after{
+      content:"";
+      position:absolute;
+      top:50%;
+      width:42%;
+      height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold));
+    }
+
+    .hero-ornament::before{left:0}
+    .hero-ornament::after{
+      right:0;
+      transform:scaleX(-1);
+    }
+
+    .hero-ornament span{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-56%);
+      color:var(--gold);
+      font-size:1.15rem;
+    }
+
+    .intro-kicker{
+      letter-spacing:.34em;
+      text-transform:uppercase;
+      font-size:.82rem;
+      color:var(--gold-dark);
+      margin-bottom:34px;
+    }
+
+    .envelope{
+      position:relative;
+      width:100%;
+      aspect-ratio:1.58/1;
+      perspective:1500px;
+      cursor:pointer;
+      isolation:isolate;
+      filter:drop-shadow(0 31px 31px rgba(72,48,22,.19));
+    }
+
+    .envelope::after{
+      content:"";
+      position:absolute;
+      left:7%;
+      right:7%;
+      bottom:-7%;
+      height:13%;
+      border-radius:50%;
+      background:radial-gradient(ellipse at center,
+        rgba(73,51,27,.22) 0%,
+        rgba(73,51,27,.09) 45%,
+        transparent 75%);
+      filter:blur(10px);
+      z-index:-3;
+      transition:opacity .8s ease, transform .8s ease;
+    }
+
+    .env-back{
+      position:absolute;
+      inset:0;
+      border-radius:6px;
+      overflow:hidden;
+      border:1px solid rgba(170,127,62,.34);
+      background:
+        repeating-linear-gradient(12deg, rgba(124,94,56,.018) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(102deg, rgba(255,255,255,.07) 0 1px, transparent 1px 7px),
+        linear-gradient(180deg,#fffaf1 0%,#f3e8d6 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.85),
+        inset 0 -10px 18px rgba(153,112,57,.055),
+        0 1px 0 rgba(255,255,255,.7);
+    }
+
+    .env-back .inner-line{
+      position:absolute;
+      inset:8px;
+      border-radius:3px;
+      border:1px solid rgba(184,139,66,.10);
+      pointer-events:none;
+    }
+
+    .env-left,
+    .env-right{
+      position:absolute;
+      bottom:0;
+      width:52.5%;
+      height:67%;
+      z-index:2;
+      pointer-events:none;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.20),transparent 25%),
+        linear-gradient(145deg,#faf2e5,#eadbc5);
+      filter:drop-shadow(0 -1px 0 rgba(165,122,58,.13));
+    }
+
+    .env-left{left:0;clip-path:polygon(0 0,100% 100%,0 100%)}
+    .env-right{right:0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+
+    .env-pocket{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      height:61%;
+      z-index:3;
+      pointer-events:none;
+      clip-path:polygon(0 100%,50% 12%,100% 100%);
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.28),transparent 28%),
+        linear-gradient(180deg,#f8efe1 0%,#eadac3 100%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+    }
+
+    .crease-left,
+    .crease-right{
+      position:absolute;
+      bottom:3%;
+      width:58%;
+      height:1px;
+      z-index:4;
+      opacity:.28;
+      background:linear-gradient(90deg,transparent,rgba(151,109,52,.68),transparent);
+      transform-origin:center;
+      pointer-events:none;
+    }
+
+    .crease-left{left:-6%;transform:rotate(33deg)}
+    .crease-right{right:-6%;transform:rotate(-33deg)}
+
+    .flap{
+      position:absolute;
+      left:0;
+      right:0;
+      top:0;
+      height:66%;
+      z-index:7;
+      transform-origin:top center;
+      clip-path:polygon(0 0,100% 0,50% 100%);
+      background:
+        repeating-linear-gradient(18deg, rgba(124,94,56,.016) 0 1px, transparent 1px 5px),
+        linear-gradient(180deg,#fffaf2 0%,#f5e9d8 60%,#ead8be 100%);
+      filter:drop-shadow(0 3px 2px rgba(103,74,36,.16));
+      transition:
+        transform 1.12s cubic-bezier(.2,.8,.2,1),
+        filter .6s ease;
+      backface-visibility:hidden;
+    }
+
+    .flap::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      clip-path:polygon(0 0,100% 0,50% 100%);
+      background:
+        linear-gradient(27deg,
+          transparent 49.2%,
+          rgba(181,135,65,.48) 49.55%,
+          rgba(181,135,65,.48) 50.05%,
+          transparent 50.4%),
+        linear-gradient(-27deg,
+          transparent 49.2%,
+          rgba(181,135,65,.48) 49.55%,
+          rgba(181,135,65,.48) 50.05%,
+          transparent 50.4%);
+      opacity:.68;
+    }
+
+    .flap::after{
+      content:"";
+      position:absolute;
+      left:2%;
+      right:2%;
+      top:2px;
+      height:1px;
+      background:linear-gradient(90deg,
+        transparent,
+        rgba(255,255,255,.95) 18%,
+        rgba(184,139,66,.35) 50%,
+        rgba(255,255,255,.95) 82%,
+        transparent);
+    }
+
+    .seal{
+      position:absolute;
+      left:50%;
+      top:61%;
+      transform:translate(-50%,-50%);
+      width:84px;
+      height:84px;
+      z-index:10;
+      border-radius:46% 54% 50% 48% / 52% 48% 54% 46%;
+      display:grid;
+      place-items:center;
+      color:#fff7e7;
+      font-family:"Cormorant Garamond",serif;
+      font-weight:600;
+      font-size:2rem;
+      background:
+        radial-gradient(circle at 34% 27%, rgba(255,239,184,.62) 0 7%, transparent 8%),
+        radial-gradient(circle at 50% 44%, #d7ad58 0 32%, #b58235 58%, #8b6125 100%);
+      box-shadow:
+        inset 0 0 0 2px rgba(255,248,222,.28),
+        inset 0 0 0 7px rgba(103,69,20,.12),
+        inset 4px 6px 8px rgba(255,239,183,.16),
+        inset -5px -6px 9px rgba(91,59,16,.22),
+        0 10px 17px rgba(78,50,15,.27),
+        0 2px 2px rgba(255,255,255,.55);
+      transition:transform .72s ease, opacity .52s ease;
+    }
+
+    .seal::before{
+      content:"";
+      position:absolute;
+      inset:-4px;
+      border-radius:52% 48% 55% 45% / 47% 55% 45% 53%;
+      border:2px solid rgba(132,91,29,.26);
+      box-shadow:
+        2px -1px 0 rgba(213,170,89,.55),
+        -2px 2px 0 rgba(108,73,24,.20);
+    }
+
+    .seal::after{
+      content:"";
+      position:absolute;
+      inset:11px;
+      border-radius:50%;
+      border:1px solid rgba(255,245,211,.30);
+    }
+
+    .seal small{
+      display:block;
+      font-size:.61rem;
+      letter-spacing:.17em;
+      margin-top:-8px;
+      font-weight:500;
+    }
+
+    .open-wrap{
+      margin-top:34px;
+    }
+
+    .open-ornament{
+      width:150px;
+      height:15px;
+      margin:0 auto 7px;
+      position:relative;
+    }
+
+    .open-ornament::before,
+    .open-ornament::after{
+      content:"";
+      position:absolute;
+      top:50%;
+      width:42%;
+      height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold));
+    }
+
+    .open-ornament::before{left:0}
+    .open-ornament::after{right:0;transform:scaleX(-1)}
+
+    .open-ornament span{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-55%);
+      color:var(--gold);
+      font-size:1rem;
+    }
+
+    .open-text{
+      margin:0;
+      font-size:.96rem;
+      letter-spacing:.20em;
+      color:var(--gold-dark);
+      text-transform:uppercase;
+      text-shadow:0 1px 0 rgba(255,255,255,.7);
+    }
+
+    .envelope.open .flap{
+      transform:rotateX(178deg);
+      filter:drop-shadow(0 -2px 2px rgba(103,74,36,.08));
+      z-index:1;
+    }
+
+    .envelope.open .seal{
+      transform:translate(-50%,-50%) scale(.35) rotate(12deg);
+      opacity:0;
+    }
+
+    .envelope.open::after{
+      opacity:.5;
+      transform:scaleX(.92);
+    }
+
+    @media (max-height:760px){
+      .hero-monogram{font-size:5.6rem;margin-bottom:12px}
+      .intro-kicker{margin-bottom:18px}
+      .open-wrap{margin-top:18px}
+      .intro{width:min(86vw,520px)}
+    }
+
+    /* ===== TARJETA ===== */
+    .site{
+      width:100%;
+      padding:42px 14px 80px;
+    }
+
+    .paper{
+      position:relative;
+      width:min(94vw,760px);
+      margin:0 auto;
+      padding:56px 28px 70px;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255,255,255,.9), transparent 22%),
+        repeating-linear-gradient(0deg, rgba(118,91,55,.025) 0 1px, transparent 1px 4px),
+        var(--paper);
+      border:1px solid rgba(184,139,66,.52);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .paper::before{
+      content:"";
+      position:absolute;
+      inset:14px;
+      border:1px solid rgba(184,139,66,.48);
+      border-radius:12px;
+      pointer-events:none;
+    }
+
+    .paper::after{
+      content:"";
+      position:absolute;
+      inset:22px;
+      border:1px solid rgba(184,139,66,.17);
+      border-radius:9px;
+      pointer-events:none;
+    }
+
+    .content{position:relative; z-index:2}
+
+    .monogram{
+      font-family:"Great Vibes", cursive;
+      font-size:clamp(5.8rem,18vw,10rem);
+      line-height:.8;
+      text-align:center;
+      color:var(--gold);
+      margin:10px 0 24px;
+      text-shadow:0 1px 0 #fff, 0 4px 16px rgba(153,109,48,.18);
+    }
+
+    .years{
+      text-align:center;
+      letter-spacing:.42em;
+      text-transform:uppercase;
+      color:var(--gold-dark);
+      font-size:.9rem;
+    }
+
+    .gold-rule{
+      width:120px;
+      height:1px;
+      margin:26px auto;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    }
+
+    h1,h2,h3,p{margin-top:0}
+    h1{
+      text-align:center;
+      font-weight:500;
+      font-size:clamp(2.4rem,7vw,4.1rem);
+      margin-bottom:4px;
+      color:var(--gold-dark);
+    }
+    .subtitle{
+      text-align:center;
+      letter-spacing:.22em;
+      font-size:1rem;
+      text-transform:uppercase;
+      color:var(--gold);
+      margin-bottom:24px;
+    }
+
+    .verse{
+      max-width:580px;
+      margin:0 auto 34px;
+      text-align:center;
+      font-size:1.35rem;
+      line-height:1.5;
+      font-style:italic;
+    }
+    .verse strong{
+      display:block;
+      margin-top:8px;
+      font-size:.95rem;
+      letter-spacing:.08em;
+      color:var(--gold-dark);
+      font-style:normal;
+    }
+
+    .lead{
+      max-width:610px;
+      margin:0 auto;
+      text-align:center;
+      font-size:1.22rem;
+      line-height:1.55;
+    }
+
+    .section{
+      padding:48px 0 10px;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:2rem;
+      font-weight:500;
+      color:var(--gold-dark);
+      margin-bottom:10px;
+    }
+
+    .section-kicker{
+      text-align:center;
+      text-transform:uppercase;
+      letter-spacing:.22em;
+      color:var(--gold);
+      font-size:.82rem;
+      margin-bottom:20px;
+    }
+
+    .photo-card{
+      position:relative;
+      width:min(100%,620px);
+      margin:28px auto;
+      padding:10px;
+      background:#f9f2e7;
+      border:1px solid rgba(184,139,66,.55);
+      box-shadow:0 14px 35px rgba(83,58,31,.14);
+      transform:rotate(-.6deg);
+    }
+
+    .photo-card.alt{transform:rotate(.5deg)}
+
+    .photo-card img{
+      display:block;
+      width:100%;
+      height:auto;
+      border:1px solid rgba(184,139,66,.28);
+    }
+
+    .corner{
+      position:absolute;
+      width:34px; height:34px;
+      border-color:var(--gold);
+      z-index:4;
+      opacity:.8;
+    }
+    .c1{left:4px;top:4px;border-left:3px solid;border-top:3px solid}
+    .c2{right:4px;top:4px;border-right:3px solid;border-top:3px solid}
+    .c3{left:4px;bottom:4px;border-left:3px solid;border-bottom:3px solid}
+    .c4{right:4px;bottom:4px;border-right:3px solid;border-bottom:3px solid}
+
+    .timeline-note{
+      max-width:580px;
+      margin:16px auto 0;
+      text-align:center;
+      font-size:1.2rem;
+      line-height:1.55;
+    }
+
+    .event-grid{
+      display:grid;
+      gap:20px;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      margin-top:28px;
+    }
+
+    .event{
+      padding:28px 20px;
+      text-align:center;
+      border:1px solid rgba(184,139,66,.38);
+      border-radius:14px;
+      background:rgba(255,255,255,.34);
+    }
+
+    .event .icon{font-size:2rem;color:var(--gold);margin-bottom:8px}
+    .event h3{
+      font-size:1.55rem;
+      font-weight:500;
+      color:var(--gold-dark);
+      margin-bottom:12px;
+    }
+    .event p{font-size:1.07rem;line-height:1.45}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      min-height:48px;
+      padding:12px 18px;
+      border:1px solid var(--gold);
+      border-radius:999px;
+      color:var(--gold-dark);
+      text-decoration:none;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:.82rem;
+      background:rgba(255,255,255,.45);
+      transition:transform .2s ease, background .2s ease;
+    }
+    .btn:hover{transform:translateY(-2px);background:#fffaf1}
+
+    .countdown{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+      margin:24px 0 0;
+    }
+
+    .count-item{
+      padding:16px 8px;
+      text-align:center;
+      border:1px solid rgba(184,139,66,.32);
+      border-radius:12px;
+      background:rgba(255,255,255,.35);
+    }
+    .count-item strong{
+      display:block;
+      font-size:2rem;
+      color:var(--gold-dark);
+      font-weight:500;
+    }
+    .count-item span{
+      font-size:.76rem;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--gold);
+    }
+
+    .rsvp{
+      text-align:center;
+      padding:42px 12px 8px;
+    }
+    .whatsapp{
+      margin-top:16px;
+      font-size:.9rem;
+    }
+
+    .closing{
+      text-align:center;
+      padding:54px 12px 16px;
+    }
+    .closing .big{
+      font-family:"Great Vibes",cursive;
+      font-size:3.6rem;
+      color:var(--gold);
+      margin-bottom:8px;
+    }
+
+    .music-toggle{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:80;
+      width:50px;height:50px;
+      border-radius:50%;
+      border:1px solid rgba(184,139,66,.65);
+      background:rgba(251,247,239,.92);
+      color:var(--gold-dark);
+      box-shadow:0 8px 22px rgba(72,50,22,.18);
+      font-size:1.2rem;
+      cursor:pointer;
+      display:grid;
+      place-items:center;
+      backdrop-filter:blur(10px);
+    }
+
+    @media (max-width:680px){
+      .paper{padding:42px 18px 56px}
+      .event-grid{grid-template-columns:1fr}
+      .countdown{grid-template-columns:repeat(2,1fr)}
+      .monogram{font-size:6.7rem}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+    }
+  </style>
+</head>
+
+<body>
+  <audio id="music" loop preload="auto">
+    <source src="cancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <section class="gate" id="gate">
+    <div class="intro">
+
+      <div class="hero-monogram">M&amp;B</div>
+
+      <div class="hero-ornament"><span>❧</span></div>
+      <div class="intro-kicker">Bodas de Oro · 1976–2026</div>
+
+      <div class="envelope" id="envelope" aria-label="Abrir invitación" role="button" tabindex="0">
+        <div class="env-back"><span class="inner-line"></span></div>
+        <div class="env-left"></div>
+        <div class="env-right"></div>
+        <div class="env-pocket"></div>
+        <div class="crease-left"></div>
+        <div class="crease-right"></div>
+        <div class="flap"></div>
+        <div class="seal">
+          <div>50<small>M &amp; B</small></div>
+        </div>
+      </div>
+
+      <div class="open-wrap">
+        <div class="open-ornament"><span>❧</span></div>
+        <div class="open-text">Toca para abrir</div>
+        <div class="open-ornament"><span>❧</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <main class="site">
+    <article class="paper">
+      <div class="content">
+
+        <div class="monogram">M&amp;B</div>
+        <div class="years">1976 · 2026</div>
+
+        <div class="gold-rule"></div>
+
+        <div class="subtitle">50 años bajo la bendición de Dios</div>
+        <h1>Bodas de Oro</h1>
+
+        <div class="gold-rule"></div>
+
+        <div class="verse">
+          “Hasta aquí nos ha ayudado el Señor.”
+          <strong>1 Samuel 7:12</strong>
+        </div>
+
+        <p class="lead">
+          Con inmensa alegría y gratitud por el camino recorrido,
+          queremos celebrar junto a nuestra familia y amigos
+          cincuenta años de amor, compañía, fe y vida compartida.
+        </p>
+
+        <section class="section">
+          <div class="section-kicker">1976</div>
+          <h2 class="section-title">Aquí comenzó nuestra promesa</h2>
+
+          <div class="photo-card">
+            <span class="corner c1"></span><span class="corner c2"></span>
+            <span class="corner c3"></span><span class="corner c4"></span>
+            <img src="Boda 1.png" alt="Manuel y Bertha el día de su boda">
+          </div>
+
+          <p class="timeline-note">
+            Ante Dios unimos nuestras vidas, sin saber todo lo que Él tenía preparado para nosotros.
+          </p>
+        </section>
+
+        <section class="section">
+          <div class="section-kicker">Una vida compartida</div>
+          <h2 class="section-title">50 años de amor y bendiciones</h2>
+
+          <div class="photo-card alt">
+            <span class="corner c1"></span><span class="corner c2"></span>
+            <span class="corner c3"></span><span class="corner c4"></span>
+            <img src="Boda 2.png" alt="Retrato de boda de Manuel y Bertha">
+          </div>
+
+          <p class="timeline-note">
+            En las alegrías, en las pruebas, en la familia y en cada nuevo comienzo,
+            Dios ha caminado con nosotros.
+          </p>
+        </section>
+
+        <section class="section">
+          <div class="section-kicker">19 de septiembre de 2026</div>
+          <h2 class="section-title">Acompáñanos a dar gracias y celebrar</h2>
+
+          <div class="event-grid">
+            <div class="event">
+              <div class="icon">✝</div>
+              <h3>Misa de Acción de Gracias</h3>
+              <p>
+                <strong>1:00 p. m.</strong><br>
+                Celebraremos la Eucaristía para agradecer a Dios por estos 50 años de matrimonio.
+              </p>
+              <a class="btn" href="https://maps.app.goo.gl/nJGjLEf2xVxPsz6g6?g_st=iw" target="_blank" rel="noopener">
+                Cómo llegar
+              </a>
+            </div>
+
+            <div class="event">
+              <div class="icon">♡</div>
+              <h3>Recepción</h3>
+              <p>
+                <strong>3:00 p. m.</strong><br>
+                Después de dar gracias, celebremos juntos la bendición de estar aquí.
+              </p>
+              <a class="btn" href="https://maps.app.goo.gl/yYBv8kps6qqWm3sb7?g_st=iw" target="_blank" rel="noopener">
+                Cómo llegar
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-kicker">Faltan</div>
+          <h2 class="section-title">Para volver a decir gracias</h2>
+          <div class="countdown" id="countdown">
+            <div class="count-item"><strong id="days">00</strong><span>Días</span></div>
+            <div class="count-item"><strong id="hours">00</strong><span>Horas</span></div>
+            <div class="count-item"><strong id="minutes">00</strong><span>Minutos</span></div>
+            <div class="count-item"><strong id="seconds">00</strong><span>Segundos</span></div>
+          </div>
+        </section>
+
+        <section class="rsvp">
+          <div class="section-kicker">¿Nos acompañas?</div>
+          <h2 class="section-title">Será una bendición compartir este día contigo</h2>
+          <p class="lead">
+            Por favor, ayúdanos confirmando tu asistencia.
+          </p>
+
+          <a class="btn whatsapp"
+             href="https://wa.me/525529388123?text=Hola%20🤍%20Confirmo%20mi%20asistencia%20a%20las%20Bodas%20de%20Oro%20de%20Manuel%20y%20Bertha.%20Será%20un%20gusto%20acompañarlos%20en%20este%20día%20tan%20especial.%20✨"
+             target="_blank" rel="noopener">
+            Confirmar por WhatsApp
+          </a>
+        </section>
+
+        <section class="closing">
+          <div class="gold-rule"></div>
+          <div class="big">Manuel &amp; Bertha</div>
+          <p class="lead">
+            50 años. Una promesa. Una familia. Una vida.<br>
+            Y Dios presente en cada capítulo.
+          </p>
+          <div class="gold-rule"></div>
+          <p>Gracias por ser parte de nuestra historia.</p>
+        </section>
+
+      </div>
+    </article>
+  </main>
+
+  <button class="music-toggle" id="musicToggle" aria-label="Pausar o reproducir música">♫</button>
+
+  <script>
+    const gate = document.getElementById("gate");
+    const envelope = document.getElementById("envelope");
+    const music = document.getElementById("music");
+    const musicToggle = document.getElementById("musicToggle");
+    let playing = false;
+
+    function sparkleBurst(){
+      const rect = envelope.getBoundingClientRect();
+      for(let i=0;i<18;i++){
+        const s = document.createElement("span");
+        s.className = "spark";
+        const x = rect.left + rect.width/2 + (Math.random()-.5)*180;
+        const y = rect.top + rect.height*.58 + (Math.random()-.5)*40;
+        s.style.left = x + "px";
+        s.style.top = y + "px";
+        s.style.animationDelay = (Math.random()*.35) + "s";
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),2100);
+      }
+    }
+
+    async function openInvitation(){
+      if(envelope.classList.contains("open")) return;
+
+      envelope.classList.add("open");
+      sparkleBurst();
+
+      try{
+        await music.play();
+        playing = true;
+        musicToggle.textContent = "❚❚";
+      }catch(e){
+        playing = false;
+        musicToggle.textContent = "♫";
+      }
+
+      setTimeout(()=>{
+        gate.classList.add("hide");
+        window.scrollTo({top:0,behavior:"smooth"});
+      },1050);
+    }
+
+    envelope.addEventListener("click",openInvitation);
+    envelope.addEventListener("keydown",(e)=>{
+      if(e.key==="Enter" || e.key===" "){
+        e.preventDefault();
+        openInvitation();
+      }
+    });
+
+    musicToggle.addEventListener("click", async ()=>{
+      if(playing){
+        music.pause();
+        playing=false;
+        musicToggle.textContent="♫";
+      }else{
+        try{
+          await music.play();
+          playing=true;
+          musicToggle.textContent="❚❚";
+        }catch(e){}
+      }
+    });
+
+    const target = new Date("2026-09-19T13:00:00-06:00").getTime();
+
+    function updateCountdown(){
+      let distance = target - Date.now();
+      if(distance < 0) distance = 0;
+
+      const d = Math.floor(distance/(1000*60*60*24));
+      const h = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+      const m = Math.floor((distance%(1000*60*60))/(1000*60));
+      const s = Math.floor((distance%(1000*60))/1000);
+
+      document.getElementById("days").textContent = String(d).padStart(2,"0");
+      document.getElementById("hours").textContent = String(h).padStart(2,"0");
+      document.getElementById("minutes").textContent = String(m).padStart(2,"0");
+      document.getElementById("seconds").textContent = String(s).padStart(2,"0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown,1000);
+  </script>
+</body>
+</html>
